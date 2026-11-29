@@ -1,0 +1,16 @@
+{
+  "admin": "0x55eB13BdCC54239f8a15117F7Ad952Fa84017Dce",
+  "chainId": 4663,
+  "executor": "0x6597d59ee34C44895669d23eff5189F7317f1664",
+  "feeBps": 10,
+  "genesis": 1795971600,
+  "guardian": "0xb18F144D3b2B1fB512F41a61186eCcdfc6e2b08F",
+  "hasher2": "0x30Bf4ff2a7918BCfBDc9F831f24c1A04356eD448",
+  "hasher3": "0x9735E268Bc86931848BB9f7B8D8A29B8C708d993",
+  "maxSlippageBps": 100,
+  "pool": "0xf0017CBE8E6D4D760d3E9D923C4CD36823d9306a",
+  "specVersion": "2.2.0",
+  "startBlock": 125950159,
+  "treasury": "0x3eCc57933d715bA9b11ba06406BFfF94e4D80554",
+  "verifier": "0x19C00CBe332Cf5e5e598131910347ab45417d572"
+}

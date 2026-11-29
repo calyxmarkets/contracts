@@ -1,0 +1,6 @@
+node_modules/
+out/
+cache/
+broadcast/
+circuits/shield-pool/build/
+.env

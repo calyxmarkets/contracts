@@ -1,0 +1,59 @@
+{
+  "circuit": "circuits/shield-pool/joinsplit.circom, JoinSplit(32)",
+  "r1csSha256": "2df19b854413134c4f6e5cbc1d594e49a52506980924bbb8656ca8cfc1c7b2de",
+  "ptau": "ppot_0080_16.ptau",
+  "ptauSha256": "ed3622a7c79b0b49aadd134ebbc5b77df8c8c59bccebdfd0d9bf2c1a51561cf9",
+  "steps": [
+    {
+      "step": "init",
+      "index": 0,
+      "at": "2026-11-29T16:21:53.106Z",
+      "zkeySha256": "17b6506369ae4454b7463a04a49d63548a2000ecb3eb97f95fc2b2f793cc8b36"
+    },
+    {
+      "step": "contribute",
+      "index": 1,
+      "name": "Calyx contributor 1",
+      "at": "2026-11-29T16:22:01.489Z",
+      "contributionHash": "0x144b927d5e02f2d89bdd93e3341d5acf4d1def0033e50888060272e8523c18f4dd850302c3a7b0db60b0f7c7fb6e9c9a348febdbf722747490c384a3ad69b5f5",
+      "zkeySha256": "9af34fd96c95dd85f652c1ce43d9c1085586f083ad16420a1adfc1a3d591c03f"
+    },
+    {
+      "step": "contribute",
+      "index": 2,
+      "name": "Calyx contributor 2",
+      "at": "2026-11-29T16:22:09.822Z",
+      "contributionHash": "0x4590aba644698aace4cdf7da80b95dbe0117e0bf8f8c4d4c63d6be2f59ca98f10245c3a891fedbfddb8ba0c0993363bd2789268994d3c71b371d152a24859617",
+      "zkeySha256": "264b6a60545a651f2efb30e808e55e9a6121c2cb664095101ae97e642b639d98"
+    },
+    {
+      "step": "announce",
+      "at": "2026-11-29T16:22:22.496Z",
+      "chainId": 4663,
+      "headAtAnnouncement": 125870404,
+      "beaconHeight": 125876404
+    },
+    {
+      "step": "contribute",
+      "index": 3,
+      "name": "Calyx contributor 3",
+      "at": "2026-11-29T16:22:30.593Z",
+      "contributionHash": "0x01cc3b4bc5ba18a22c3e059ff05b610dbc5c25d13f5b713a4b72de65725277a470670e24d00c80f976a78f7b4003df6d520fe522310ce63d93132cbfa69319c1",
+      "zkeySha256": "2e594fe7a3226f69ff7d4487dfa011acf08841cd0e1b8918a4fc5a8901843846"
+    },
+    {
+      "step": "beacon",
+      "index": 4,
+      "at": "2026-11-29T16:33:48.377Z",
+      "beaconHash": "0x58dfa7d9f4da3afcdaf1728765043595b03bc303af8f965e980cece334b055dd",
+      "block": {
+        "number": 125876404,
+        "hash": "0x58dfa7d9f4da3afcdaf1728765043595b03bc303af8f965e980cece334b055dd",
+        "timestamp": 1795969981
+      },
+      "iterations": 10,
+      "contributionHash": "0xe6078e6f8aab9b1cf12e5a2fd95911e186c8c9d319f91b48a779cb72d3456478809103caad63493f04eb20209e3c2f4f21849fa0403876ce77aa25e01bf2bc4e",
+      "zkeySha256": "39226f346779b71fc1f380e8441df0ff43c72ddac28632df4e6541401f67a465"
+    }
+  ]
+}

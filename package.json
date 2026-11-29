@@ -1,0 +1,23 @@
+{
+  "name": "@calyx/shield-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calyx Shield: a private pool for ETH and USDG on Robinhood Chain (4663), with Groth16 proofs and batched private swaps.",
+  "license": "MIT",
+  "scripts": {
+    "build": "forge build --sizes",
+    "test": "forge test --gas-limit 18446744073709551615",
+    "test:fork": "forge test --match-path test/shield-pool/ShieldPoolFork.t.sol --gas-limit 18446744073709551615",
+    "circuit": "node circuits/shield-pool/build.mjs",
+    "circuit:test": "node --test circuits/shield-pool/joinsplit.test.mjs"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.1.0",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4"
+  },
+  "devDependencies": {
+    "circomlib": "2.0.5",
+    "snarkjs": "0.7.5",
+    "viem": "2.57.7"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "roles": {
+    "admin": "0x55eB13BdCC54239f8a15117F7Ad952Fa84017Dce",
+    "guardian": "0xb18F144D3b2B1fB512F41a61186eCcdfc6e2b08F",
+    "treasury": "0x3eCc57933d715bA9b11ba06406BFfF94e4D80554"
+  }
+}
