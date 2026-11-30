@@ -4,3 +4,5 @@ cache/
 broadcast/
 circuits/shield-pool/build/
 .env
+circuits/privacy-baskets/build/
+circuits/privacy-baskets/keys/spend.zkey

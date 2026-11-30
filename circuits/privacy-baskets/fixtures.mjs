@@ -1,0 +1,98 @@
+// Writes test/fixtures/privacy-baskets.json: real PLONK proofs (production wasm and zkey) for the scenario of
+// test/privacy-baskets/RealProof.t.sol. Run from `contracts` after build.mjs:  node circuits/privacy-baskets/fixtures.mjs
+//
+// Scenario (chain id 31337, vault at VAULT): four deposits by one key, then three proofs made against the root after
+// those four leaves: a buy order spending deposits 0 and 1, a withdraw spending deposit 2, a merge spending deposit 3.
+import * as snarkjs from "snarkjs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  USDG_ID, LEVELS, commitmentOf, deriveKeys, det, detScalar, encrypt, extHashMerge, extHashOrder, extHashWithdraw, npkOf,
+  plaintextOf, plonkWords, publicSignalsOf, spendInput, tree, bytesToHex, nullifierOf,
+} from "./lib.mjs";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const contracts = join(here, "..", "..");
+const wasm = join(here, "build", "spend_js", "spend.wasm");
+const zkey = join(here, "build", "spend.zkey");
+
+export const CHAIN_ID = 31337;
+export const VAULT = "0x00000000000000000000000000000000b45e7001";
+const RELAYER = "0x000000000000000000000000000000000000Re1a".replace("Re1a", "be1a");
+const RECIPIENT = "0x00000000000000000000000000000000000c0FFE";
+const BUY_LOT = 25_000_000n;
+
+const keys = deriveKeys(Buffer.alloc(32, 7));
+const ct = (label, assetId, amount, blinding, kind = 0) => bytesToHex(encrypt(plaintextOf({ kind, assetId, amount, blinding }), keys.VPK, detScalar(label)));
+
+const deposits = [
+  { amount: 100_000_000n, blinding: det("d0") },
+  { amount: 5_000_000n, blinding: det("d1") },
+  { amount: 50_000_000n, blinding: det("d2") },
+  { amount: 10_000_000n, blinding: det("d3") },
+].map((d, i) => ({ ...d, npk: npkOf(keys.mpk, d.blinding), ciphertext: ct(`dep${i}`, USDG_ID, d.amount, d.blinding), leafIndex: i }));
+const leaves = deposits.map((d) => commitmentOf(d.npk, USDG_ID, d.amount));
+const t = tree(leaves);
+
+async function prove(input) {
+  const { proof, publicSignals } = await snarkjs.plonk.fullProve(input, wasm, zkey);
+  if (JSON.stringify(publicSignals) !== JSON.stringify(publicSignalsOf(input))) throw new Error("signal order");
+  const words = plonkWords(await snarkjs.plonk.exportSolidityCallData(proof, publicSignals));
+  return { proof: words, publicSignals };
+}
+const s = (x) => BigInt(x).toString();
+
+// 1. Buy order: deposits 0 (100) and 1 (5) -> lot 25 + fee 0.1 -> change 79.9 (note 0) and 0 (note 1).
+const buyFee = 100_000n;
+const bOut = [det("buy-o0"), det("buy-o1")];
+const buyOuts = [{ npk: npkOf(keys.mpk, bOut[0]), amount: 79_900_000n }, { npk: npkOf(keys.mpk, bOut[1]), amount: 0n }];
+const buyCts = [ct("buy-c0", USDG_ID, 79_900_000n, bOut[0]), ct("buy-c1", USDG_ID, 0n, bOut[1])];
+const npkOutBlinding = det("buy-out");
+const npkOut = npkOf(keys.mpk, npkOutBlinding);
+const memo = ct("buy-memo", 1n, 0n, npkOutBlinding, 1); // assetId placeholder 1 = "units of basket 0" resolved in the test
+const buyExt = extHashOrder({ chainId: CHAIN_ID, vault: VAULT, basketId: 0n, npkOut, memo, relayer: RELAYER, fee: buyFee, ct0: buyCts[0], ct1: buyCts[1] });
+const buyIn = spendInput({
+  keys, publicAsset: USDG_ID, t, publicAmount: BUY_LOT, fee: buyFee, extHash: buyExt,
+  inputs: [deposits[0], deposits[1]], outputs: buyOuts,
+});
+
+// 2. Withdraw: deposit 2 (50) + dummy -> 20 to RECIPIENT + fee 0.05 -> change 29.95.
+const wFee = 50_000n;
+const wOut = [det("w-o0"), det("w-o1")];
+const wOuts = [{ npk: npkOf(keys.mpk, wOut[0]), amount: 29_950_000n }, { npk: npkOf(keys.mpk, wOut[1]), amount: 0n }];
+const wCts = [ct("w-c0", USDG_ID, 29_950_000n, wOut[0]), ct("w-c1", USDG_ID, 0n, wOut[1])];
+const wExt = extHashWithdraw({ chainId: CHAIN_ID, vault: VAULT, recipient: RECIPIENT, toEth: false, minEthOut: 0n, amount: 20_000_000n, relayer: RELAYER, fee: wFee, ct0: wCts[0], ct1: wCts[1] });
+const wIn = spendInput({
+  keys, publicAsset: USDG_ID, t, publicAmount: 20_000_000n, fee: wFee, extHash: wExt,
+  inputs: [deposits[2], { amount: 0n, blinding: det("w-dummy") }], outputs: wOuts,
+});
+
+// 3. Merge, self-submitted (relayer 0, fee 0): deposit 3 (10) + dummy -> 10 in one note.
+const mOut = [det("m-o0"), det("m-o1")];
+const mOuts = [{ npk: npkOf(keys.mpk, mOut[0]), amount: 10_000_000n }, { npk: npkOf(keys.mpk, mOut[1]), amount: 0n }];
+const mCts = [ct("m-c0", USDG_ID, 10_000_000n, mOut[0]), ct("m-c1", USDG_ID, 0n, mOut[1])];
+const ZERO = "0x0000000000000000000000000000000000000000";
+const mExt = extHashMerge({ chainId: CHAIN_ID, vault: VAULT, relayer: ZERO, fee: 0n, ct0: mCts[0], ct1: mCts[1] });
+const mIn = spendInput({
+  keys, publicAsset: USDG_ID, t, publicAmount: 0n, fee: 0n, extHash: mExt,
+  inputs: [deposits[3], { amount: 0n, blinding: det("m-dummy") }], outputs: mOuts,
+});
+
+const [buy, withdraw, merge] = [await prove(buyIn), await prove(wIn), await prove(mIn)];
+const out = {
+  note: "Generated by circuits/privacy-baskets/fixtures.mjs. Do not edit.",
+  levels: LEVELS, chainId: CHAIN_ID, vault: VAULT, relayer: RELAYER, recipient: RECIPIENT,
+  mpk: s(keys.mpk), nk: s(keys.nk),
+  deposits: deposits.map((d) => ({ npk: s(d.npk), amount: s(d.amount), ciphertext: d.ciphertext, commitment: s(commitmentOf(d.npk, USDG_ID, d.amount)) })),
+  rootAfterDeposits: s(t.root),
+  buy: { ...buy, fee: s(buyFee), npkOut: s(npkOut), memo, ct0: buyCts[0], ct1: buyCts[1] },
+  withdraw: { ...withdraw, fee: s(wFee), amount: "20000000", ct0: wCts[0], ct1: wCts[1] },
+  merge: { ...merge, ct0: mCts[0], ct1: mCts[1] },
+  nullifierCheck: s(nullifierOf(keys.nk, leaves[0], 0)),
+};
+mkdirSync(join(contracts, "test", "fixtures"), { recursive: true });
+writeFileSync(join(contracts, "test", "fixtures", "privacy-baskets.json"), JSON.stringify(out, null, 2));
+console.log("wrote test/fixtures/privacy-baskets.json, root", out.rootAfterDeposits);
+await globalThis.curve_bn128?.terminate?.();
+process.exit(0);

@@ -1,0 +1,74 @@
+{
+  "chainId": 4663,
+  "PoseidonT3": "0x30Bf4ff2a7918BCfBDc9F831f24c1A04356eD448",
+  "PoseidonT4": "0x9735E268Bc86931848BB9f7B8D8A29B8C708d993",
+  "SpendPlonkVerifier": "0xE1730F1d857d13C982Ec7d9d50cBb1700296d3d6",
+  "CalyxFeeSink": "0xfc054cB816Ea53939A66d3213076ea6de776862C",
+  "PrivacyBasketFactory": "0xFda8E993281894D0DF6237C601768e472fd9FA80",
+  "PrivacyVault": "0x1ABbEE31Ab1BC08E7BaD28D805B826003922B450",
+  "baskets": [
+    "0x9Fe2305d8FE785a25a0eD9e8166E3E8600eCECCc"
+  ],
+  "deployedAtBlock": 126450546,
+  "lastBlock": 126450626,
+  "transactions": [
+    {
+      "hash": "0x439211682e1650117a412bfcd3ad3b631786a43e8499aa291b76673754e5ed6d",
+      "block": 126450546,
+      "kind": "CREATE",
+      "contract": "SpendPlonkVerifier",
+      "fn": null,
+      "address": "0xe1730f1d857d13c982ec7d9d50cbb1700296d3d6"
+    },
+    {
+      "hash": "0x0d7dda2f83b785ed1fc8df3a9a7308179d3441d9d0b6150cdb9d3340f75bd8a2",
+      "block": 126450556,
+      "kind": "CREATE",
+      "contract": "CalyxFeeSink",
+      "fn": null,
+      "address": "0xfc054cb816ea53939a66d3213076ea6de776862c"
+    },
+    {
+      "hash": "0x3715fa66cd7325ac66e2c4cc8d6e272a6b3115814fc0a2f2443b0629036852d0",
+      "block": 126450579,
+      "kind": "CREATE",
+      "contract": "PrivacyBasketFactory",
+      "fn": null,
+      "address": "0xfda8e993281894d0df6237c601768e472fd9fa80"
+    },
+    {
+      "hash": "0xbba27384abc65cfbf77e6006d84ab30c4252feb9001055cea8257c12508213e6",
+      "block": 126450595,
+      "kind": "CREATE",
+      "contract": "PrivacyVault",
+      "fn": null,
+      "address": "0x1abbee31ab1bc08e7bad28d805b826003922b450"
+    },
+    {
+      "hash": "0x49460f03b36d7027035bf226d73b94b26eaa19d6e2d45817cad5a01b6346fefe",
+      "block": 126450609,
+      "kind": "CALL",
+      "contract": "PrivacyBasketFactory",
+      "fn": "create(string,string,address[],uint256[],(address,uint32)[],uint256)",
+      "address": "0xfda8e993281894d0df6237c601768e472fd9fa80"
+    },
+    {
+      "hash": "0xf439c1de025352fdb828cdf6da680c0f17fd4409ab62ded38716d95222acb3ff",
+      "block": 126450617,
+      "kind": "CALL",
+      "contract": "PrivacyVault",
+      "fn": "setGuardian(address)",
+      "address": "0x1abbee31ab1bc08e7bad28d805b826003922b450"
+    },
+    {
+      "hash": "0xd95fdcfff19769bce1c4a6cff8e504a3c59a0e266b4d706812af973ce37f9c1f",
+      "block": 126450626,
+      "kind": "CALL",
+      "contract": "PrivacyVault",
+      "fn": "setAdmin(address)",
+      "address": "0x1abbee31ab1bc08e7bad28d805b826003922b450"
+    }
+  ],
+  "gitCommit": "ad94dc12fd29ce147990e8107af5ea1b2b4a60da-dirty",
+  "recordedAt": "2026-11-30T10:30:09.013Z"
+}

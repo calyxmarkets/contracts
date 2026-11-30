@@ -1,0 +1,107 @@
+# Privacy Baskets deployment configuration (read by script/DeployPrivacyBaskets.s.sol).
+# Every value is documented in docs/privacy-baskets/00-spec.md section 6 and DECISIONS.md.
+# The script refuses to run if the chain is not 4663, if any address below is zero or has no code where code is
+# expected, or if any Chainlink feed does not answer with a fresh, positive price.
+
+[roles]
+# OWNER MUST SET before deploying (docs/privacy-baskets/GO-LIVE.md, "Owner decisions"). Zero = refused.
+admin = "0x55eB13BdCC54239f8a15117F7Ad952Fa84017Dce"      # calyx-admin: pauses/unpauses, creates baskets, names admin and guardian; cannot move funds
+guardian = "0xb18F144D3b2B1fB512F41a61186eCcdfc6e2b08F"   # calyx-guardian: may only pause new deposits and orders
+treasury = "0x3eCc57933d715bA9b11ba06406BFfF94e4D80554"   # calyx-treasury: receives protocol fees (buyback is off)
+buyback_operator = "0x0000000000000000000000000000000000000000" # unused: Calyx has no token to buy back
+
+[external]
+# Robinhood Chain 4663, verified on chain 2026-11-30.
+usdg = "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"      # 6 decimals; the circuit fixes this address
+calyx = "0x0000000000000000000000000000000000000000"   # no Calyx token: buyback stays off
+lifi_diamond = "0xB477751B76CF82d00a686A1232f5fCD772414Af3"
+usdg_usd_feed = "0x61B7e5650328764B076A108EFF5fa7282a1B9aD2" # Chainlink USDG/USD, 8 decimals, 24 h heartbeat
+usdg_feed_max_age = 90000                                 # seconds: 24 h heartbeat + 1 h
+
+[vault]
+# Final values, owner decision 2026-11-11 (D24).
+fee_bps = 10            # protocol fee on batch notional, 0.10 % (ceiling 50, immutable)
+buy_lot = 25000000      # 25 USDG per buy order
+sell_lot = 200000000000000000 # 0.2 unit per sell order (one 25 USDG buy lot yields about 0.248 unit)
+batch_window = 600      # seconds before a batch with enough orders can settle
+min_orders = 5          # a batch never executes with fewer orders
+max_wait = 86400        # after 24 h an unsettled batch can be refunded by anyone
+swap_gas = 8000000      # gas given to the basket swaps inside settle (settle needs about 8.43 M available)
+
+[fee_sink]
+buyback_enabled = false # Calyx has no token: protocol fees go to the treasury
+max_per_call = 1000000000 # 1,000 USDG per buyback call (caps what one call can lose to a sandwich)
+cooldown = 3600           # one buyback per hour at most
+
+[public_baskets]
+# D25: anyone can create a basket from the listed tokens (every token of the baskets below) through PublicBasketCreator.
+creation_fee = 50000000  # 50 USDG to the treasury per basket (owner-settable, cap 1,000); stops spam baskets
+
+# Initial baskets. Weights in percent (sum 100). Each component's quantity is fixed at deploy from its Chainlink price so
+# one unit is worth `unit_usd` dollars; after that the recipe never changes and weights drift with prices.
+[[baskets]]
+name = "Big Tech"
+symbol = "CTECH"
+unit_usd = 100
+slip_bps = 100
+tokens = ["0xaF3D76f1834A1d425780943C99Ea8A608f8a93f9", "0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC", "0xe93237C50D904957Cf27E7B1133b510C669c2e74", "0x2e0847E8910a9732eB3fb1bb4b70a580ADAD4FE3", "0x12f190a9F9d7D37a250758b26824B97CE941bF54"]
+#          AAPL                                          NVDA                                          MSFT                                          GOOGL                                         AMZN
+weights = [25, 25, 20, 15, 15]
+feeds = ["0x6B22A786bAa607d76728168703a39Ea9C99f2cD0", "0x379EC4f7C378F34a1B47E4F3cbeBCbAC3E8E9F15", "0x45C3C877C15E6BA2EBB19eA114Ea508d14C1Af2E", "0xF6f373a037c30F0e5010d854385cA89185AE638b", "0xD5a1508ceD74c084eBf3cBe853e2C968fB2a651C"]
+max_ages = [90000, 90000, 90000, 90000, 90000]
+
+[[baskets]]
+name = "US Core"
+symbol = "CCORE"
+unit_usd = 100
+slip_bps = 100
+tokens = ["0x117cc2133c37B721F49dE2A7a74833232B3B4C0C", "0xD5f3879160bc7c32ebb4dC785F8a4F505888de68"]
+#          SPY                                           QQQ
+weights = [60, 40]
+feeds = ["0x319724394D3A0e3669269846abE664Cd621f9f6A", "0x80901d846d5D7B030F26B480776EE3b29374C2ae"]
+max_ages = [90000, 90000]
+
+# The four further baskets, created through PublicBasketCreator by its owner (script/CreatePrivacyBaskets.s.sol).
+[[baskets]]
+name = "AI Chips"
+symbol = "CCHIP"
+unit_usd = 100
+slip_bps = 100
+tokens = ["0xd0601CE157Db5bdC3162BbaC2a2C8aF5320D9EEC", "0x86923f96303D656E4aa86D9d42D1e57ad2023fdC", "0x58FfE4a942d3885bAa22D7520691F611EF09e7AA"]
+#          NVDA                                          AMD                                           TSM
+weights = [40, 30, 30]
+feeds = ["0x379EC4f7C378F34a1B47E4F3cbeBCbAC3E8E9F15", "0x943A29E7ae51A4798823ca9eEd2ed533B2A22C72", "0x874cF94aa8eC88Fd9560094dD065f2fB3E41Fc2F"]
+max_ages = [90000, 90000, 90000]
+
+[[baskets]]
+name = "Crypto Stocks"
+symbol = "CCRYP"
+unit_usd = 100
+slip_bps = 100
+tokens = ["0x6330D8C3178a418788dF01a47479c0ce7CCF450b", "0xec262a75e413fAfD0dF80480274532C79D42da09"]
+#          COIN                                          MSTR
+weights = [50, 50]
+feeds = ["0xA3a468A452940B7D6b69991207B508c609a98Ef2", "0x396118bdFB181e6240E74D243F266B061c0edc3D"]
+max_ages = [90000, 90000]
+
+[[baskets]]
+name = "Safe Haven"
+symbol = "CSAFE"
+unit_usd = 100
+slip_bps = 100
+tokens = ["0xC9a981FEE1F9DEc688bb123ccDeCc63D0deBFC4e", "0x92FD66527192E3e61d4DDd13322Aa222DE86F9B5", "0x411eFb0E7f985935DAec3D4C3ebaEa0d0AD7D89f"]
+#          GLD                                           SGOV                                          SLV
+weights = [40, 40, 20]
+feeds = ["0x470A51258068043bd43dC0a56245625C9fE86eB0", "0xa0DF4ee0fFf975306345875E3548Fcc519577A11", "0x209b73908e92Ae021826eD79609845451Ecba2ce"]
+max_ages = [90000, 90000, 90000]
+
+[[baskets]]
+name = "Disruptors"
+symbol = "CDISR"
+unit_usd = 100
+slip_bps = 100
+tokens = ["0x322F0929c4625eD5bAd873c95208D54E1c003b2d", "0x894E1EC2D74FFE5AEF8Dc8A9e84686acCB964F2A", "0xc0D6457C16Cc70d6790Dd43521C899C87ce02f35"]
+#          TSLA                                          PLTR                                          META
+weights = [35, 35, 30]
+feeds = ["0x4A1166a659A55625345e9515b32adECea5547C38", "0x820ABedFF239034956B7A9d2F0a331f9F075eB4c", "0x7C38C00C30BEe9378381E7B6135d7283356D71b1"]
+max_ages = [90000, 90000, 90000]
