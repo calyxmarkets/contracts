@@ -1,0 +1,18 @@
+{
+  "chainId": 4663,
+  "perps": "0x740297941f1efc0c102D62a9beb01576F73D80E6",
+  "batchVerifier": "0x225f1E3191629d82FdA612a9431e285dAB995A68",
+  "closeVerifier": "0xbC22520df7049E3A48cC4F8619213f2630922713",
+  "joinSplitVerifier": "0x19C00CBe332Cf5e5e598131910347ab45417d572",
+  "hasher2": "0x30Bf4ff2a7918BCfBDc9F831f24c1A04356eD448",
+  "hasher3": "0x9735E268Bc86931848BB9f7B8D8A29B8C708d993",
+  "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "operator": "0xd91E3081Db41B71eF8380E12F7CAcD67849002E8",
+  "operatorKey": "0x74d2e08e6625c409d05aaf6b8191780b385f9d9bb9ee7ca15a7d983f5b967d8d",
+  "admin": "0x55eB13BdCC54239f8a15117F7Ad952Fa84017Dce",
+  "guardian": "0xb18F144D3b2B1fB512F41a61186eCcdfc6e2b08F",
+  "genesis": 1796141759,
+  "startBlock": 127471551,
+  "markets": ["ETH", "NVDA", "TSLA", "AAPL", "SPY", "QQQ"],
+  "specVersion": "1.0.0"
+}

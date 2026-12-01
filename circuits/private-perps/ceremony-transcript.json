@@ -1,0 +1,92 @@
+{
+  "circuits": [
+    "circuits/private-perps/perp_batch.circom, PerpBatch(8)",
+    "circuits/private-perps/perp_close.circom, PerpClose(32)"
+  ],
+  "r1csSha256": {
+    "perp_batch": "c89ce0d8621da21c5ac49d973fa266efe26a6aab1f3992db53628f56a4fc4fc3",
+    "perp_close": "aad83a8917997ffd506d7fd4a1ad3f05996e73c7a24db3d47a25d28a6ab1c7fe"
+  },
+  "ptau": "ppot_0080_16.ptau",
+  "ptauSha256": "ed3622a7c79b0b49aadd134ebbc5b77df8c8c59bccebdfd0d9bf2c1a51561cf9",
+  "steps": [
+    {
+      "step": "init",
+      "index": 0,
+      "at": "2026-12-01T15:20:01.330Z",
+      "zkeySha256": {
+        "perp_batch": "edc0170fa0ff5ed39f2b66ce50ac46f359fb7449a5f591575e269e8ab3937d12",
+        "perp_close": "0de00b70443037d95d684a40e47e9a55aa0ed9013b196af7925874e2ded28266"
+      }
+    },
+    {
+      "step": "contribute",
+      "index": 1,
+      "name": "Calyx circuits lane",
+      "at": "2026-12-01T15:20:20.270Z",
+      "contributionHash": {
+        "perp_batch": "0x4af1df16703e49adff261f9ec612d1e75f376ef512ee662e1b1f328607eef817b0f294d671d9a131d85181e5b28c603e13b7ad8e73d749fc896673d5035f2edd",
+        "perp_close": "0xb64af1140c78d3765da77a839e6e89c4da55ff2804ff434eb387bb05c82967e487da90793543edd932eb1ad51816f1e5e32f84d297d4e9f31117429516f07bf4"
+      },
+      "zkeySha256": {
+        "perp_batch": "4884a743f166222792fc3e6e83c9d3a56bfa30b2d6464562363333ec38c71744",
+        "perp_close": "b6fc8db3ee84fe136befc01637913f9d77d233a8efed3f8c0347725740caefa8"
+      }
+    },
+    {
+      "step": "contribute",
+      "index": 2,
+      "name": "Calyx contracts lane",
+      "at": "2026-12-01T15:20:33.846Z",
+      "contributionHash": {
+        "perp_batch": "0x643750a5e127765c1d8f0a628020664d38decc0481a361d2c370630a0213ba0eb0938d019dc7be8dfac75a5badec37443d574c65097cf2cf28de25970ce7d3c1",
+        "perp_close": "0x50f896525267fdb5ebb406b6af8a1e42a025210a5a09bddab998075e9fd919b95a12cb3263b66b01e3200c1cd45bd83dbf0eca7b79f80801a4fabbee015ed4c3"
+      },
+      "zkeySha256": {
+        "perp_batch": "5c1ee25ec8ceaa8bfa3ca2593ae0f3b2e11a18bd82d3f6ead499bc6eaa5b15d9",
+        "perp_close": "6823681de1ebc428a9b544fe68956160e4fb39976b4b7aa911ad61d262b35c18"
+      }
+    },
+    {
+      "step": "announce",
+      "at": "2026-12-01T15:20:37.273Z",
+      "chainId": 4663,
+      "headAtAnnouncement": 127438322,
+      "beaconHeight": 127444322
+    },
+    {
+      "step": "contribute",
+      "index": 3,
+      "name": "Calyx main session",
+      "at": "2026-12-01T15:27:06.867Z",
+      "contributionHash": {
+        "perp_batch": "0x45d5cbc0ac6fc08917349df40fb1896391bf5b2d48059dfee37e812f0c4c4344304892e933edc83bd5a0241e75e6e7ab74d20a86203864c2340bde2c4438f56f",
+        "perp_close": "0x96c0a705bad843250fa72a355f16de686fb0e091b61e66a09e83f5479043c838369ee03e67491773bdcf67cbc2a636147a37d193212bb1d2ee6c6607679d15c4"
+      },
+      "zkeySha256": {
+        "perp_batch": "7d66e449f80d3a730b4455e6d56a3187cf66713c084bcb8455bde91b4b7fab8d",
+        "perp_close": "6864b43427a32ba06cebcddb74e7230a5120dd34da576b139af784365aac5b0e"
+      }
+    },
+    {
+      "step": "beacon",
+      "index": 4,
+      "at": "2026-12-01T15:32:18.199Z",
+      "beaconHash": "0xa88a2e92d7cf64070d10499d9a0c8ff36d8df668b6f4b6e0f3ea9a60a6153e58",
+      "block": {
+        "number": 127444322,
+        "hash": "0xa88a2e92d7cf64070d10499d9a0c8ff36d8df668b6f4b6e0f3ea9a60a6153e58",
+        "timestamp": 1796139041
+      },
+      "iterations": 10,
+      "contributionHash": {
+        "perp_batch": "0xaa09f9c6e9cf1f1a70ff44179ab0a37a9fb8a786c2ff687c4f066fb7b884694883a61a7edfd5e148322030a8fcc2a5be646fb28895455c189357c75633ce0cb6",
+        "perp_close": "0x2a5b143743f6108fe1bf932f4d5afebee9587d41e217a26773611c5bcf93b479c0c4f31c23e1ccb5c654489f7241821f9ebe6502d34448a8934b91392f632fe6"
+      },
+      "zkeySha256": {
+        "perp_batch": "b5199ffcce29cb43fd75e7ee7eab5a0e476f147757a00a968f28dccc542bc0a1",
+        "perp_close": "b052a7f48edfd52307537aefbba30bc967ea53f133b09fae720658772780f2c8"
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "name": "@calyx/contracts",
   "version": "1.0.0",
   "private": true,
-  "description": "Calyx Shield and Privacy Baskets on Robinhood Chain (4663): private balances, swaps and baskets with zero-knowledge proofs.",
+  "description": "Calyx Shield, Private Perps and Privacy Baskets on Robinhood Chain (4663): private balances, swaps, leveraged positions and baskets with zero-knowledge proofs.",
   "license": "MIT",
   "scripts": {
     "build": "forge build --sizes",
@@ -11,7 +11,10 @@
     "circuit": "node circuits/shield-pool/build.mjs",
     "circuit:test": "node --test circuits/shield-pool/joinsplit.test.mjs",
     "pb:circuit": "node circuits/privacy-baskets/build.mjs",
-    "pb:circuit:test": "node --test circuits/privacy-baskets/spend.test.mjs"
+    "pb:circuit:test": "node --test circuits/privacy-baskets/spend.test.mjs",
+    "pp:circuit": "node circuits/private-perps/build.mjs",
+    "pp:circuit:test": "node --test circuits/private-perps/circuits.test.mjs",
+    "pp:fixtures": "node circuits/private-perps/fixtures.mjs"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.1.0",

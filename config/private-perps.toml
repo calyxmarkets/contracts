@@ -1,0 +1,100 @@
+# Private Perps deployment (script/DeployPrivatePerps.s.sol). Robinhood Chain mainnet, chain 4663.
+# The script refuses to run on 4663 with development verifier keys (DEVELOPMENT_KEY = true), with an empty operator key,
+# or if any market's feed does not answer with a fresh, positive price.
+
+[core]
+usdg = "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168"       # 6 decimals
+# Reused from the live Shield deployment (deployments/robinhood-mainnet-shield-pool.json): the same JoinSplit circuit
+# and ceremony key, and the same Poseidon contracts.
+joinsplit_verifier = "0x19C00CBe332Cf5e5e598131910347ab45417d572"
+hasher2 = "0x30Bf4ff2a7918BCfBDc9F831f24c1A04356eD448"
+hasher3 = "0x9735E268Bc86931848BB9f7B8D8A29B8C708d993"
+escape_delay = 21600                                      # 6 h: after this anyone may settle a waiting order
+
+[roles]
+admin = "0x55eB13BdCC54239f8a15117F7Ad952Fa84017Dce"
+guardian = "0xb18F144D3b2B1fB512F41a61186eCcdfc6e2b08F"
+# The operator: its settler wallet, and its packed BabyJubJub key (order payloads are encrypted to it).
+operator = "0xd91E3081Db41B71eF8380E12F7CAcD67849002E8"
+operator_key = "0x74d2e08e6625c409d05aaf6b8191780b385f9d9bb9ee7ca15a7d983f5b967d8d"
+
+# Markets, listed in this order (market id = position). Stock feeds publish on deviation and a 24 h heartbeat, so
+# strict_round = true: an order settles only on a price published after its batch ended, never on a price the trader
+# could already see. max_oracle_age bounds how old a price may be when anything (including a liquidation) settles.
+[[markets]]
+name = "ETH"
+feed = "0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9"
+max_oracle_age = 3900
+batch_seconds = 30
+max_leverage = 25
+open_fee_bps = 6
+close_fee_bps = 6
+maint_bps = 100
+exec_fee = 100000          # 0.10 USDG per close or liquidation, to the settler
+max_oi_per_side = 50000000000  # 50,000 USDG
+strict_round = true
+
+[[markets]]
+name = "NVDA"
+feed = "0x379EC4f7C378F34a1B47E4F3cbeBCbAC3E8E9F15"
+max_oracle_age = 90000
+batch_seconds = 30
+max_leverage = 10
+open_fee_bps = 8
+close_fee_bps = 8
+maint_bps = 200
+exec_fee = 100000
+max_oi_per_side = 25000000000
+strict_round = true
+
+[[markets]]
+name = "TSLA"
+feed = "0x4A1166a659A55625345e9515b32adECea5547C38"
+max_oracle_age = 90000
+batch_seconds = 30
+max_leverage = 10
+open_fee_bps = 8
+close_fee_bps = 8
+maint_bps = 200
+exec_fee = 100000
+max_oi_per_side = 25000000000
+strict_round = true
+
+[[markets]]
+name = "AAPL"
+feed = "0x6B22A786bAa607d76728168703a39Ea9C99f2cD0"
+max_oracle_age = 90000
+batch_seconds = 30
+max_leverage = 10
+open_fee_bps = 8
+close_fee_bps = 8
+maint_bps = 200
+exec_fee = 100000
+max_oi_per_side = 25000000000
+strict_round = true
+
+[[markets]]
+name = "SPY"
+feed = "0x319724394D3A0e3669269846abE664Cd621f9f6A"
+max_oracle_age = 90000
+batch_seconds = 30
+max_leverage = 15
+open_fee_bps = 6
+close_fee_bps = 6
+maint_bps = 150
+exec_fee = 100000
+max_oi_per_side = 25000000000
+strict_round = true
+
+[[markets]]
+name = "QQQ"
+feed = "0x80901d846d5D7B030F26B480776EE3b29374C2ae"
+max_oracle_age = 90000
+batch_seconds = 30
+max_leverage = 15
+open_fee_bps = 6
+close_fee_bps = 6
+maint_bps = 150
+exec_fee = 100000
+max_oi_per_side = 25000000000
+strict_round = true
